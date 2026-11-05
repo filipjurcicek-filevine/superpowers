@@ -1,5 +1,33 @@
 # Superpowers Release Notes
 
+## v6.2.1-cc.12 (2026-11-05)
+
+### SDD helpers from upstream v6.4.1 to v7.0.2
+
+- The helpers act on the git repository of the current directory, as `git`
+  does, and take `-C DIR` for another working tree. The new `sdd-repo` decides
+  the repository. Outside a repository, the helpers stop with exit 2.
+- Skills say to run each helper by its absolute path from the working tree.
+- `sdd-workspace` gives plans with the same basename separate workspaces, and
+  keeps a committed `.superpowers/sdd/.gitignore`.
+- `task-brief` finds IDs such as `A1`, `6b`, and `2.1`, and refuses a brief that
+  an unclosed code fence would run to the end of the plan.
+- `review-package` exits 3 on an empty or non-descendant range.
+
+### Run the project's test command before calling a change done
+
+`verification-before-completion` says to run the project's test command, not
+only the test file that a task names, and to report each failure by name.
+On Opus 5.5, the full-suite failure was found and reported in 0/5 runs without
+the rule and 5/5 with it. A project rule against the full suite still holds in
+5/5. The upstream reviewer rules and the Review Focus plan section are not
+adopted, because the controls already passed.
+
+### Codex Sol fallback
+
+If Codex offers no Astra model, the cross-review uses the newest Sol model at
+`high` effort.
+
 ## v6.2.1-cc.11 (2026-10-19)
 
 ### Codex Astra replaces Cursor Grok as the outside reviewer
