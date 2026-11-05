@@ -19,7 +19,10 @@ handoff does not invalidate it. Changes to relevant source, tests, dependencies,
 configuration, or runtime do. If validity is uncertain, run the affected check.
 
 Run checks that cover the changed behavior and all required project checks.
-A focused check proves only its scope; do not describe it as a full-suite pass.
+Before you call a change done, also run the project's test command. A task that
+names one test file bounds the deliverable, not the verification. Report each
+failure by name, including ones this work did not cause. A focused check proves
+only its scope; do not describe it as a full-suite pass.
 Broaden testing for integration risk, failures, or a specific unresolved concern.
 Once sufficient checks pass, continue toward completion.
 
