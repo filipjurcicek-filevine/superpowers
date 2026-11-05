@@ -22,8 +22,11 @@ Read the plan, its source spec, and Global Constraints. Check task interfaces,
 dependencies, and acceptance criteria; record conflicts and their resolutions.
 A separate table of every clean task pair is unnecessary.
 
-Run `scripts/sdd-workspace PLAN_FILE` from this skill's directory. It prints the
-plan's git-ignored workspace at `<repo-root>/.superpowers/sdd/<plan-basename>/`.
+Run this skill's `bash scripts/sdd-workspace PLAN_FILE` by its absolute path,
+from the working tree you are executing in. Each helper acts on the git
+repository of the current directory, as `git` does; pass `-C DIR` for another
+working tree. The command prints the plan's git-ignored workspace at
+`<repo-root>/.superpowers/sdd/<plan-basename>/`.
 Use it for `progress.md`, briefs, reports, and review packages. Do not touch a
 workspace belonging to another plan.
 
@@ -72,8 +75,9 @@ investigation or review is appropriate when it cannot race with edits to its inp
 ## Task loop
 
 1. Record the task's `BASE` commit before implementation. Run
-   `scripts/task-brief PLAN_FILE N` for each included task. The command reports
-   the brief path; pass that path to the implementer, not its contents.
+   `bash scripts/task-brief PLAN_FILE N` by its absolute path for each included
+   task. The command reports the brief path; pass that path to the implementer,
+   not its contents.
 2. Supply the brief, binding Global Constraints, relevant prior interfaces or
    decisions, workspace, and report path. Exact requirements remain in the brief;
    update the plan and regenerate affected briefs after an authorized correction. Do not paste session history.
@@ -82,7 +86,8 @@ investigation or review is appropriate when it cannot race with edits to its inp
    For `NEEDS_CONTEXT` or `BLOCKED`, supply missing context, split the task, or
    revise the approach. Redispatch only after something relevant changes.
 4. Once the worker finishes, inspect the diff and report. Generate
-   `scripts/review-package PLAN_FILE BASE HEAD`; it reports the package path.
+   `bash scripts/review-package PLAN_FILE BASE HEAD` by its absolute path; it
+   reports the package path.
    Use the recorded BASE, not `HEAD~1`, so multi-commit tasks remain in scope.
 5. Dispatch the task reviewer with the brief, report, package, and binding
    constraints. Require both spec-compliance and quality verdicts. The reviewer
@@ -109,7 +114,8 @@ Each round consists of a fix, affected checks, and a scoped re-review:
 
 - Record `FIX_BASE` before the fix. The implementer appends the change and test
   evidence to its report, without repeating earlier unchanged output.
-- Generate `scripts/review-package PLAN_FILE FIX_BASE HEAD` after the fix finishes.
+- Generate `bash scripts/review-package PLAN_FILE FIX_BASE HEAD` by its absolute
+  path after the fix finishes.
 - Send findings, brief, report, and new package to `superpowers:sdd-re-reviewer`.
 - Re-review the fixes and new breakage they introduce. Broader observations go to
   final triage unless they reveal a concrete blocker to dependent work.

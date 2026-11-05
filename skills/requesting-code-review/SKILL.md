@@ -46,8 +46,8 @@ HEAD_SHA=$(git rev-parse HEAD)
 - what was implemented (one or two lines)
 - the requirements it should satisfy — a plan file path, task text, or the spec
 - the range, and a diff file if you have one (in subagent-driven development,
-  `scripts/review-package` writes it; the reviewer then reads one file instead of
-  re-deriving the diff)
+  `scripts/review-package`, run by its absolute path, writes it; the reviewer
+  then reads one file instead of re-deriving the diff)
 
 The agent definition carries the rubric, severity calibration, and output format.
 It prohibits mutation, but retains Bash; this is not enforced filesystem isolation. Do not restate the rubric in your dispatch, and do not tell it what

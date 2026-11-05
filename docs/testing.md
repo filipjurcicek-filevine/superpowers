@@ -28,8 +28,11 @@ Live in `tests/`. Every suite here runs offline and in seconds:
 - `tests/hooks/test-pre-taskupdate-user-gate.sh` — the TaskUpdate gate blocks
   closing a `userGate` task whose `verifyCommand` never ran, and fails open
   otherwise.
-- `tests/claude-code/test-sdd-workspace.sh` — `sdd-workspace`, `task-brief`, and
-  `review-package` resolve per-plan directories and stay invisible to git.
+- `tests/claude-code/test-sdd-workspace.sh` — `sdd-repo`, `sdd-workspace`,
+  `task-brief`, and `review-package` resolve per-plan directories in the current
+  repository and stay invisible to git.
+- `tests/sdd-helper-paths/test-sdd-helper-paths.sh` — every skill that names an
+  SDD helper by a `scripts/` path says to run it by its absolute path.
 - `tests/systematic-debugging/test-find-polluter.sh` — `find-polluter.sh` pattern
   matching.
 - `tests/shell-lint/test-lint-shell.sh` — the lint wrapper itself (needs
