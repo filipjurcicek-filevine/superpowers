@@ -11,7 +11,8 @@ second reviewer automatically. An installed CLI alone is not a reason to run it.
 
 Read [cli-reference.md](cli-reference.md) for availability, model resolution,
 read-only invocation, output capture, and tree fingerprint checks. The Codex CLI
-on the latest Astra model at `medium` effort is the only review CLI. Run it only
+on the latest Astra model at `medium` effort is the only review CLI. If Codex
+offers no Astra model, use the latest Sol model at `high` effort. Run it only
 when the CLI, active paid access, and remaining plan allowance are established. Free accounts, unavailable access, exhausted
 allowance, or unknown eligibility mean skip. Do not use a billable probe to check.
 Report the reason once and continue without claiming a review occurred. Never install

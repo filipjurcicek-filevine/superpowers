@@ -32,7 +32,8 @@ session on it. Subagent roles live in `agents/` as agent
 definitions. Each definition sets `model: inherit` and one fixed `effort:` tier,
 so every role uses the session model. The outside reviewer in
 `cross-reviewing-with-codex` is the one exception: it runs the latest Codex
-Astra model at `medium` effort, outside Claude Code.
+Astra model at `medium` effort, outside Claude Code. If Codex offers no Astra
+model, it runs the latest Sol model at `high` effort.
 Do not add logic that selects a model tier, for example "use the cheapest model
 that can do the work". Such logic starts agents that this fork does not want.
 The Agent tool accepts a `model` value for each call. It does not accept an

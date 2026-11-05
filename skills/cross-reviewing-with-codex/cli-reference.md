@@ -27,22 +27,28 @@ A skipped review is not a passing review or evidence of no findings.
 ## The Reviewer Model
 
 Use the newest Astra model that Codex offers, at `medium` reasoning effort.
+If Codex offers no Astra model, use the newest Sol model at `high` effort.
 Resolve the id at run time. Do not hardcode a version, because model names
 change faster than this skill:
 
 ```bash
-MODEL=$(codex debug models 2>/dev/null | jq -r '.models[].slug' \
-  | grep -E '^gpt-[0-9.]+-astra$' | sort -Vr | head -1)
-echo "model=$MODEL"
+SLUGS=$(codex debug models 2>/dev/null | jq -r '.models[].slug')
+MODEL=$(grep -E '^gpt-[0-9.]+-astra$' <<<"$SLUGS" | sort -Vr | head -1)
+EFFORT=medium
+if [ -z "$MODEL" ]; then
+  MODEL=$(grep -E '^gpt-[0-9.]+-sol$' <<<"$SLUGS" | sort -Vr | head -1)
+  EFFORT=high
+fi
+echo "model=$MODEL effort=$EFFORT"
 ```
 
-Pass the effort with `-c model_reasoning_effort='"medium"'` on every run. Do not
-rely on `~/.codex/config.toml`, because the user can change it.
+Pass the effort with `-c model_reasoning_effort="\"$EFFORT\""` on every run. Do
+not rely on `~/.codex/config.toml`, because the user can change it.
 
 **If `$MODEL` is empty, do not guess a name.** Print the slugs from
 `codex debug models`, read the list, and pick the newest `gpt-*-astra` id by
-hand. If the list has no Astra id at all, skip the cross-review and say so in
-one line.
+hand, or else the newest `gpt-*-sol` id. If the list has no Astra id and no Sol
+id, skip the cross-review and say so in one line.
 
 **Installed is not the same as working.** A bad model id or expired auth makes
 `codex exec` exit non-zero and write no final message. Report it once and
@@ -75,7 +81,7 @@ files show up as untracked files and the tree check always reports a change:
 SP="$(mktemp -d /tmp/cross-review.XXXXXX)"     # or the plan's SDD workspace
 LOG="$SP/codex-<site>.log"; MSG="$SP/codex-<site>.msg"
 ROOT="$(git rev-parse --show-toplevel)"
-CODEX=(codex exec -m "$MODEL" -c model_reasoning_effort='"medium"' \
+CODEX=(codex exec -m "$MODEL" -c model_reasoning_effort="\"$EFFORT\"" \
   -s read-only --ignore-rules --ephemeral -C "$ROOT" -o "$MSG")
 ```
 

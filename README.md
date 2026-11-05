@@ -4,7 +4,8 @@ Superpowers is a complete software development methodology for your coding agent
 
 > **Shared prompts for Opus/Fable, Sol, and Astra-class models.** Run the Claude
 > Code session on the latest Opus; every agent inherits it. The outside reviewer
-> is Codex on the latest Astra model at medium effort. Packaging still
+> is Codex on the latest Astra model at medium effort, or on the latest Sol
+> model at high effort if Codex offers no Astra model. Packaging still
 > targets Claude Code — the CLI and VS Code extension. This is a prompt-design
 > scope, not a claim of verified model parity or a cross-harness adapter.
 >
@@ -260,7 +261,8 @@ deletion. A finding that objects to something the spec deliberately decided goes
 you, not into the spec.
 
 The reviewer is the [Codex CLI](https://developers.openai.com/codex/cli) on
-the latest Astra model at medium effort. Review requires the CLI, active paid access,
+the latest Astra model at medium effort. If Codex offers no Astra model, the
+reviewer uses the latest Sol model at high effort. Review requires the CLI, active paid access,
 and remaining plan allowance. Missing access, a free plan, exhausted allowance,
 or unknown eligibility means skip. Each call site states the reason and continues — it is an enhancement, never a
 gate. See
