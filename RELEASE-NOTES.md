@@ -1,5 +1,23 @@
 # Superpowers Release Notes
 
+## v6.2.1-cc.13 (2026-12-03)
+
+### A structured spec before every change
+
+`brainstorming` writes a spec for each change and waits for the user to read
+it. The spec is bullets under fixed headings, with a "Does not change" list and
+a known-traps list. Paragraphs have three sentences or fewer. On Opus 5.5, the
+spec met the grader in 3/5 runs with no skill, 1/5 with the old skill, and 5/5
+with the new one. For a change with one atomic outcome, the spec's steps are
+the plan.
+
+### Short plan code
+
+`writing-plans` links to the spec and does not restate it. Code appears only
+as a contract literal of about 15 lines. The verification commands appear
+once, not in each task. Both versions passed 5/5; the median plan code fell
+from 9 lines to 2.
+
 ## v6.2.1-cc.12 (2026-11-05)
 
 ### SDD helpers from upstream v6.4.1 to v7.0.2
